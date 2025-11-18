@@ -431,13 +431,11 @@ MIT License - Open source project for educational and portfolio purposes.
 
 ```bash
 # Clone from GitHub
-git clone https://github.com/ratnesh-bt22cse/ecommerce-intelligence-platform.git
+git clone https://github.com/ratnesh90859/Dataspeak.git
 
 # Navigate to project directory
-cd ecommerce-intelligence-platform
+cd Dataspeak
 ```
-
-> **Note:** Replace the repository URL with your actual GitHub repository URL.
 
 
 
