@@ -1,7 +1,7 @@
 # 🛍️ Brazilian E-commerce Intelligence Platform
 **AI-Powered Conversational Analytics with LangGraph**
 
-> Built for Maersk AI/ML Internship Assignment - Transform complex e-commerce data into insights through natural language conversations.
+> Transform complex e-commerce data into insights through natural language conversations using advanced AI and agentic workflows.
 
 ---
 
@@ -18,6 +18,26 @@ Query 119K+ e-commerce records using **plain English** - no SQL knowledge needed
 - 🗄️ **Unified Database**: 9 CSV files merged into single SQLite DB (119K records)
 
 ---
+
+
+## 📸 Screenshots
+
+### Chat Interface
+![Chat Interface](images/chat_interface.png)
+
+### Session Management (ChatGPT-Style)
+![Sessions](images/sessions.png)
+
+### SQL Query Display
+![SQL Query](images/sql_query.png)
+
+### Context Aware Chat
+![Results](images/sessions.png)
+![Results](images/results_2.png)
+
+
+
+
 
 ## 🏗️ System Architecture
 
@@ -45,7 +65,7 @@ Query 119K+ e-commerce records using **plain English** - no SQL knowledge needed
 │          (Automatic Retry with improved query)                  │
 │                                                                  │
 │  State Management:                                              │
-│  • Conversation history (last 10 messages)                      │
+│  • Conversation history                       │
 │  • Database schema cache                                        │
 │  • Session context tracking                                     │
 └─────────────────────────────┬───────────────────────────────────┘
@@ -53,7 +73,7 @@ Query 119K+ e-commerce records using **plain English** - no SQL knowledge needed
 ┌─────────────────────────────────────────────────────────────────┐
 │                       AI MODEL LAYER                            │
 │  ┌──────────────────────────────────────────────────────────┐   │
-│  │           Google Gemini 2.0 Flash                        │   │
+│  │           Google Gemini 2.5 Flash                        │   │
 │  │  • Temperature: 0.1 (deterministic)                      │   │
 │  │  • Context window: 1M tokens                             │   │
 │  │  • Task: Natural Language → SQL conversion              │   │
@@ -192,7 +212,16 @@ Query 119K+ e-commerce records using **plain English** - no SQL knowledge needed
 - **Language**: Python 3.13
 └── README.md                        # This file
 ```
+```
 
+## 📝 Future Enhancements(If I had More time)
+
+- 📊 **Data Visualization**: Auto-generate charts from results
+- 🔍 **Advanced Filters**: Date ranges, multi-column filters
+- 📤 **Export Options**: PDF reports, Excel exports
+- 🌐 **Multi-language**: Support Portuguese queries
+- 📈 **Analytics Dashboard**: Pre-built KPI widgets
+```
 ---
 
 ## 🔄 Data Pipeline: From 9 CSVs to Unified Database
@@ -254,24 +283,25 @@ Orders (base table)
 
 ## � Project Structure
 
-```
-AP_moller_assignment/
-├── data_structure/
-│   ├── process_data.py              # Merges 9 CSVs into SQLite database
-│   ├── olist_master_clean.db        # Master database (119K records)
-│   └── [9 CSV files]                # Raw source data
-│
-├── final_site/
-│   ├── langgraph_agent.py           # LangGraph agent + memory system
-│   ├── langgraph_app.py             # Streamlit UI + session mgmt
-│   ├── migrate_database.py          # DB schema migration tool
-│   ├── chat_history.db              # Session storage (auto-created)
-│   └── .env                         # GEMINI_API_KEY
-│
-└── README.md                        # This file
-```
+
 
 ---
+
+---
+
+## 🛠️ Technologies Used
+
+| Component | Technology | Purpose |
+|-----------|-----------|---------|
+| AI Model | Google Gemini 2.0 Flash | SQL generation & NL understanding |
+| Agent Framework | LangGraph | State machine workflow |
+| Database | SQLite | Data storage & queries |
+| Frontend | Streamlit | Chat interface |
+| Data Processing | Pandas | CSV to database pipeline |
+| Language | Python 3.13 | Core application |
+
+---
+
 
 ## 🔄 Data Pipeline: 9 CSVs → Unified Database
 
@@ -287,22 +317,6 @@ AP_moller_assignment/
 9. `product_category_name_translation.csv` - Category translations
 
 ### How They're Joined (`process_data.py`):
-```
-Orders (base table)
-  ├── LEFT JOIN Customers (on customer_id)
-  ├── LEFT JOIN Order Items (on order_id)
-  │     ├── LEFT JOIN Products (on product_id)
-  │     └── LEFT JOIN Sellers (on seller_id)
-  ├── LEFT JOIN Payments (on order_id) - aggregated
-  ├── LEFT JOIN Reviews (on order_id)
-  └── LEFT JOIN Geolocation (on customer zip code)
-
-Result: olist_master_clean.db
-- 119,143 records
-- 38 columns
-- 58MB size
-- Indexed for fast queries
-```
 
 ---
 
@@ -396,7 +410,7 @@ Open browser: **http://localhost:8501**
 
 | Component | Technology |
 |-----------|-----------|
-| AI Model | Google Gemini 2.0 Flash |
+| AI Model | Google Gemini 2.5 Flash |
 | Agent Framework | LangGraph (5-node state machine) |
 | Database | SQLite |
 | Frontend | Streamlit |
@@ -406,7 +420,7 @@ Open browser: **http://localhost:8501**
 
 ## 📄 License
 
-Educational project for Maersk AI/ML Internship Assignment.
+MIT License - Open source project for educational and portfolio purposes.
 ```
 
 ---
@@ -417,11 +431,13 @@ Educational project for Maersk AI/ML Internship Assignment.
 
 ```bash
 # Clone from GitHub
-git clone 
+git clone https://github.com/ratnesh-bt22cse/ecommerce-intelligence-platform.git
 
 # Navigate to project directory
-cd AP_Moller_assignment
+cd ecommerce-intelligence-platform
 ```
+
+> **Note:** Replace the repository URL with your actual GitHub repository URL.
 
 
 
@@ -440,11 +456,7 @@ source .venv/bin/activate
 .venv\Scripts\activate
 ```
 
-**Option B: Using Conda**
-```bash
-conda create -n ecommerce-ai python=3.11
-conda activate ecommerce-ai
-```
+
 
 ### Step 3: Install Dependencies
 
@@ -482,8 +494,6 @@ GEMINI_API_KEY=your_actual_api_key_here
 DB_PATH=../data_structure/olist_master_clean.db
 ```
 
-> ⚠️ **Security:** Never commit the `.env` file to GitHub! It's already in `.gitignore`.
-
 ### Step 5: Generate Master Database
 
 This step creates the unified database from 9 CSV files (one-time setup):
@@ -502,14 +512,6 @@ python process_data.py
 - Creates `olist_master_clean.db` (119K records, 58MB)
 - Indexes tables for fast querying
 
-**Expected output:**
-```
-Processing data...
-✓ Loaded 9 CSV files
-✓ Joined tables on foreign keys
-✓ Created master database: olist_master_clean.db
-✓ Database size: 58 MB
-```
 
 ### Step 6: Initialize Chat Database
 
@@ -577,41 +579,6 @@ streamlit run langgraph_app.py
 
 ---
 
-## 🐛 Troubleshooting
-
-### Issue: "No module named 'streamlit'"
-**Solution:** Make sure virtual environment is activated and dependencies are installed:
-```bash
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-### Issue: "GEMINI_API_KEY not found"
-**Solution:** Check that `.env` file exists in `final_site/` folder with valid API key:
-```bash
-cd final_site
-cat .env  # Should show: GEMINI_API_KEY=your_key
-```
-
-### Issue: "Database file not found"
-**Solution:** Run the data processing script:
-```bash
-cd data_structure
-python process_data.py
-```
-
-### Issue: "no such column: session_name"
-**Solution:** Run the migration script:
-```bash
-cd final_site
-python migrate_database.py
-```
-
-### Issue: Port 8501 already in use
-**Solution:** Stop existing Streamlit process or use different port:
-```bash
-streamlit run langgraph_app.py --server.port 8502
-```
 
 ---
 
@@ -676,24 +643,7 @@ AI: [Automatically queries same 5 states - remembers context!]
 
 ---
 
-## 📁 Project Structure
 
-```
-AP_moller_assignment/
-├── data_structure/
-│   ├── process_data.py              # Merges 9 CSVs → SQLite
-│   ├── olist_master_clean.db        # Master DB (119K records, 58MB)
-│   └── [9 CSV files]                # Raw Kaggle data
-│
-├── final_site/
-│   ├── langgraph_agent.py           # LangGraph agent + memory system
-│   ├── langgraph_app.py             # Streamlit UI + session mgmt
-│   ├── migrate_database.py          # DB schema migration tool
-│   ├── chat_history.db              # Session storage (auto-created)
-│   └── .env                         # GEMINI_API_KEY
-│
-└── README.md                        # This file
-```
 
 ---
 
@@ -735,33 +685,10 @@ SET session_name = 'Conversation ' || substr(session_id, 1, 8)
 WHERE session_name IS NULL
 ```
 
-**Use cases:**
-- Schema updates between app versions
-- Adding new features (like session naming)
-- Database structure evolution
 
-### Performance
-- **Query Response**: <5 seconds average
-- **Database Size**: 58MB (119K records)
-- **Concurrent Users**: Supports multiple sessions
-- **Uptime**: Streamlit auto-restart on errors
 
 ---
 
-## 📸 Screenshots
-
-### Chat Interface
-![Chat Interface](images/chat_interface.png)
-
-### Session Management (ChatGPT-Style)
-![Sessions](images/sessions.png)
-
-### SQL Query Display
-![SQL Query](images/sql_query.png)
-
-### Context Aware Chat
-![Results](images/sessions.png)
-![Results](images/results_2.png)
 
 
 
@@ -800,20 +727,17 @@ WHERE session_name IS NULL
 
 ---
 
-## 👤 Author
+## 👤 About This Project
 
-**Built for Maersk AI/ML Internship Assignment**
+This project demonstrates expertise in:
+- ✅ Production-ready GenAI application development
+- ✅ Agentic AI systems using LangGraph state machines
+- ✅ End-to-end data engineering pipelines
+- ✅ Modern full-stack development with Streamlit
+- ✅ Best practices in security, architecture, and UX design
 
-This project demonstrates:
-- ✅ Production-ready GenAI application
-- ✅ Agentic AI system with LangGraph
-- ✅ End-to-end data pipeline
-- ✅ Modern UI/UX design
-- ✅ Best practices in security & architecture
+**Tech Stack:** Python, Google Gemini AI, LangGraph, Streamlit, SQLite, Pandas
 
 ---
 
-## 📄 License
-
-Educational project for internship assignment evaluation.
 
